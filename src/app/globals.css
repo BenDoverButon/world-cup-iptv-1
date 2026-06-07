@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #FFD700;
+  --color-gold-dark: #B8860B;
+  --color-field-green: #1a5c2a;
+  --color-pitch: #0d3b1a;
+  --color-dark-bg: #0a1628;
+  --color-dark-card: #111d35;
+  --color-dark-surface: #162240;
+  --color-dark-border: #1e3355;
+  --color-accent-blue: #3b82f6;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dark);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.3); }
+  50% { box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.15); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+/* Group item hover effect */
+.group-item {
+  transition: all 0.2s ease;
+}
+.group-item:hover {
+  background: linear-gradient(90deg, rgba(255,215,0,0.1) 0%, transparent 100%);
+  border-left-color: #FFD700;
+}
+.group-item.active {
+  background: linear-gradient(90deg, rgba(255,215,0,0.15) 0%, transparent 100%);
+  border-left-color: #FFD700;
+  color: #FFD700;
+}
+
+/* Channel card */
+.channel-card {
+  transition: all 0.2s ease;
+}
+.channel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,215,0,0.2);
+}
+
+/* Play button glow */
+.play-btn {
+  transition: all 0.2s ease;
+}
+.play-btn:hover {
+  background: #FFD700;
+  color: #0a1628;
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
